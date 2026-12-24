@@ -42,8 +42,8 @@ export async function uploadMusics(req: Request, res: Response) {
     // Converter buffer para string (assumindo encoding UTF-8 ou Latin1)
     let fileContent: string;
     try {
-      // Tentar UTF-8 primeiro
-      fileContent = req.file.buffer.toString("utf-8");
+      // Tentar UTF-8 primeiro ("fatal" lança erro se o arquivo não for UTF-8)
+      fileContent = new TextDecoder("utf-8", { fatal: true }).decode(req.file.buffer);
     } catch (error) {
       // Se falhar, tentar Latin1 (comum em arquivos .ini brasileiros)
       fileContent = req.file.buffer.toString("latin1");
