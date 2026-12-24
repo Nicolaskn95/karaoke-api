@@ -2,6 +2,15 @@ import type { Music, MusicFilters, PaginatedResponse } from "../types";
 import type { Request, Response } from "express";
 import mongoose from "mongoose";
 
+// Títulos como "aquele 1%" não são URL-encoded e fariam decodeURIComponent falhar
+export function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export async function getMusics(req: Request, res: Response) {
   try {
     const {
@@ -70,7 +79,7 @@ export async function getMusics(req: Request, res: Response) {
           docCopy[key] = doc[key]?.toString() || doc[key];
         } else if (typeof doc[key] === "string") {
           // Aplicar correção de encoding
-          let value = decodeURIComponent(doc[key]);
+          let value = safeDecode(doc[key]);
           // Se for o campo 'musica', deixar a primeira letra maiúscula
           if (key === "musica" && value.length > 0) {
             value = value.charAt(0).toUpperCase() + value.slice(1);
