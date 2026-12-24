@@ -7,6 +7,12 @@ export interface Music {
   inicio: string;
 }
 
+export interface SongVideo {
+  videoId: string;
+  title: string;
+  channel: string;
+}
+
 export interface MusicFilters {
   artista?: string;
   musica?: string;
