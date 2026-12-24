@@ -1,11 +1,13 @@
 import { Router } from "express";
 import { getMusics } from "../handlers/musics";
 import { uploadMusics, upload } from "../handlers/upload";
+import { getMusicVideo } from "../handlers/video";
 import multer from "multer";
 
 const router = Router();
 
 router.get("/musics", getMusics);
+router.get("/musics/:id/video", getMusicVideo);
 router.post(
   "/musics/upload",
   upload.single("file"),

@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 
 import musicsRouter from "./routes/musics";
 import queueRouter from "./routes/queue";
+import { ensureVideoCacheIndex } from "./handlers/video";
 
 dotenv.config();
 
@@ -38,6 +39,9 @@ mongoose
   .connect(MONGODB_URI)
   .then(() => {
     console.log("Conectado ao MongoDB");
+    ensureVideoCacheIndex().catch((err) => {
+      console.error("Erro ao criar índice do cache de vídeos:", err);
+    });
     app.listen(PORT, () => {
       console.log(`Servidor rodando na porta ${PORT}`);
     });
